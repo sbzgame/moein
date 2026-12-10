@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آواپرداز | معرفی کسب‌وکار تک‌صفحه‌ای — بگمو</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: #060b14;
+      color: #f1f5f9;
+    }
+    .surface-glass {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#060b14] text-slate-100 antialiased selection:bg-cyan-400/25 selection:text-cyan-200">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-[#060b14]/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="#top" class="flex items-center gap-2.5">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-400/15 border border-cyan-400/35 text-cyan-300">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+            <path d="M2 17l10 5 10-5"></path>
+            <path d="M2 12l10 5 10-5"></path>
+          </svg>
+        </span>
+        <div>
+          <div class="text-sm font-black text-white">آواپرداز</div>
+          <div class="text-[11px] text-slate-400">راهکارهای دیجیتال کسب‌وکار</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs font-bold text-slate-300">
+        <a href="#services" class="hover:text-cyan-300 transition">خدمات ما</a>
+        <a href="#process" class="hover:text-cyan-300 transition">روند همکاری</a>
+        <a href="#request" class="hover:text-cyan-300 transition">درخواست تماس</a>
+      </nav>
+
+      <a href="#request" class="rounded-xl bg-cyan-400 px-4 py-2 text-xs font-extrabold text-slate-950 transition hover:bg-cyan-300">
+        شروع همکاری
+      </a>
+    </div>
+  </header>
+
+  <main id="top" class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 space-y-14">
+
+    <!-- Hero -->
+    <section class="surface-glass rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+      <div class="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-cyan-400/12 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-indigo-500/12 blur-3xl"></div>
+
+      <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-[11px] font-bold text-cyan-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            <span>معرفی حرفه‌ای کسب‌وکار در یک صفحه</span>
+          </span>
+
+          <h1 class="text-2xl font-black leading-snug text-white sm:text-4xl sm:leading-tight">
+            حضور آنلاین سریع، شفاف و اعتمادساز برای <span class="text-cyan-400">کسب‌وکار شما</span>
+          </h1>
+
+          <p class="text-xs leading-7 text-slate-300 sm:text-sm max-w-2xl">
+            در آواپرداز تمرکز ما بر ساخت صفحات معرفی شفاف، سبک و واکنش‌گراست تا مشتریان در چند ثانیه بفهمند چه خدماتی ارائه می‌دهید، چرا باید شما را انتخاب کنند و چطور با شما تماس بگیرند.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#request" class="rounded-2xl bg-cyan-400 px-6 py-3 text-xs font-extrabold text-slate-950 transition hover:bg-cyan-300">
+              ثبت درخواست مشاوره و تماس
+            </a>
+            <a href="#services" class="rounded-2xl border border-slate-700 bg-slate-900/80 px-6 py-3 text-xs font-bold text-slate-200 transition hover:border-cyan-400/50">
+              مشاهده خدمات
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/85 p-4 space-y-1">
+            <div class="text-xl font-black text-cyan-400">۱۰۰٪</div>
+            <div class="text-xs font-bold text-white">سازگار با موبایل</div>
+            <div class="text-[11px] text-slate-400">نمایش دقیق در تمام صفحه‌نمایش‌ها</div>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/85 p-4 space-y-1">
+            <div class="text-xl font-black text-emerald-400">سریع</div>
+            <div class="text-xs font-bold text-white">بارگذاری سبک</div>
+            <div class="text-[11px] text-slate-400">بدون سنگینی و معطلی اضافه</div>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/85 p-4 space-y-1">
+            <div class="text-xl font-black text-amber-300">واضح</div>
+            <div class="text-xs font-bold text-white">مسیر ارتباطی مستقیم</div>
+            <div class="text-[11px] text-slate-400">هدایت ساده کاربر به ثبت تماس</div>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/85 p-4 space-y-1">
+            <div class="text-xl font-black text-purple-300">اختصاصی</div>
+            <div class="text-xs font-bold text-white">متناسب با برند شما</div>
+            <div class="text-[11px] text-slate-400">رنگ‌بندی و محتوای هماهنگ</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="space-y-5">
+      <div>
+        <h2 class="text-xl font-black text-white">خدمات اصلی ما</h2>
+        <p class="text-xs text-slate-400 mt-1">طراحی و پیاده‌سازی متمرکز بر نیاز واقعی کسب‌وکارها</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <article class="surface-glass rounded-2xl p-5 space-y-2.5">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-400/15 text-cyan-300">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path></svg>
+          </div>
+          <h3 class="text-base font-extrabold text-white">صفحه فرود معرفی برند</h3>
+          <p class="text-xs leading-6 text-slate-300">معرفی ارزش پیشنهادی، سوابق و مزیت رقابتی کسب‌وکار با ساختاری منظم و خوانا.</p>
+        </article>
+
+        <article class="surface-glass rounded-2xl p-5 space-y-2.5">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-400/15 text-emerald-300">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          </div>
+          <h3 class="text-base font-extrabold text-white">فرم جذب مشتری و سرنخ</h3>
+          <p class="text-xs leading-6 text-slate-300">دریافت شماره تماس و نیاز مشتری با کمترین اصطکاک و بیشترین نرخ تکمیل فرم.</p>
+        </article>
+
+        <article class="surface-glass rounded-2xl p-5 space-y-2.5">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-400/15 text-amber-300">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          </div>
+          <h3 class="text-base font-extrabold text-white">تحویل سریع و پشتیبانی</h3>
+          <p class="text-xs leading-6 text-slate-300">راه‌اندازی سریع نسخه اولیه و همراهی برای اعمال اصلاحات و به‌روزرسانی‌های بعدی.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process" class="surface-glass rounded-3xl p-6 sm:p-8 space-y-5">
+      <h2 class="text-xl font-black text-white">روند همکاری در ۳ گام</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-4 space-y-1.5">
+          <span class="text-cyan-400 font-black">گام ۰۱</span>
+          <div class="text-sm font-extrabold text-white">شنیدن نیاز و هدف</div>
+          <p class="text-slate-300 leading-6">بررسی نوع کسب‌وکار، مخاطب هدف و پیام اصلی صفحه.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-4 space-y-1.5">
+          <span class="text-emerald-400 font-black">گام ۰۲</span>
+          <div class="text-sm font-extrabold text-white">طراحی و چیدمان محتوا</div>
+          <p class="text-slate-300 leading-6">ساخت بخش‌های معرفی، خدمات و فراخوان اقدام متناسب با هویت بصری.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-4 space-y-1.5">
+          <span class="text-amber-300 font-black">گام ۰۳</span>
+          <div class="text-sm font-extrabold text-white">انتشار و بهینه‌سازی</div>
+          <p class="text-slate-300 leading-6">بررسی نهایی در موبایل و دسکتاپ و آماده‌سازی برای دریافت مشتری.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lead Form -->
+    <section id="request" class="surface-glass rounded-3xl p-6 sm:p-8 max-w-2xl mx-auto space-y-4">
+      <div class="space-y-1">
+        <h2 class="text-xl font-black text-white">درخواست تماس سریع</h2>
+        <p class="text-xs text-slate-400">اطلاعات زیر را وارد کنید تا در کوتاه‌ترین زمان با شما تماس گرفته شود.</p>
+      </div>
+
+      <form id="leadForm" class="space-y-3.5" novalidate>
+        <div>
+          <label for="leadName" class="block text-xs font-bold text-slate-200 mb-1">نام و نام خانوادگی</label>
+          <input id="leadName" type="text" placeholder="مثلاً: علی رضایی"
+            class="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400" />
+        </div>
+        <div>
+          <label for="leadPhone" class="block text-xs font-bold text-slate-200 mb-1">شماره تماس</label>
+          <input id="leadPhone" type="tel" dir="ltr" placeholder="09123456789"
+            class="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-left text-xs font-bold text-white placeholder-slate-500 outline-none focus:border-cyan-400" />
+        </div>
+        <div>
+          <label for="leadNote" class="block text-xs font-bold text-slate-200 mb-1">توضیح کوتاه درباره کسب‌وکار</label>
+          <textarea id="leadNote" rows="3" placeholder="حوزه فعالیت و انتظار خود را بنویسید..."
+            class="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400 resize-none"></textarea>
+        </div>
+        <button type="submit" class="w-full rounded-xl bg-cyan-400 py-3 text-xs font-extrabold text-slate-950 transition hover:bg-cyan-300 cursor-pointer">
+          ارسال درخواست تماس
+        </button>
+        <div id="leadFeedback" class="hidden rounded-xl border border-emerald-400/35 bg-emerald-500/10 p-3 text-xs font-bold text-emerald-300"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800/80 py-5 text-center text-xs text-slate-400">
+    نمونه صفحه معرفی کسب‌وکار تک‌صفحه‌ای • طراحی‌شده در استودیو بگمو
+  </footer>
+
+  <script>
+    (function () {
+      const form = document.getElementById('leadForm');
+      const nameEl = document.getElementById('leadName');
+      const phoneEl = document.getElementById('leadPhone');
+      const noteEl = document.getElementById('leadNote');
+      const fbEl = document.getElementById('leadFeedback');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = nameEl.value.trim();
+        const phone = phoneEl.value.trim();
+
+        if (!name || phone.length < 7) {
+          fbEl.className = 'rounded-xl border border-rose-400/40 bg-rose-500/10 p-3 text-xs font-bold text-rose-300';
+          fbEl.textContent = 'لطفاً نام و شماره تماس معتبر وارد کنید.';
+          fbEl.classList.remove('hidden');
+          return;
+        }
+
+        fbEl.className = 'rounded-xl border border-emerald-400/35 bg-emerald-500/10 p-3 text-xs font-bold text-emerald-300';
+        fbEl.textContent = `درخواست تماس برای «${name}» ثبت شد.`;
+        fbEl.classList.remove('hidden');
+
+        nameEl.value = '';
+        phoneEl.value = '';
+        noteEl.value = '';
+      });
+    })();
+  </script>
+</body>
+</html>

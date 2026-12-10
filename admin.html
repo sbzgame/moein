@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پنل مدیریت بگمو</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Vazirmatn', 'Inter', sans-serif;
+      background-color: #060a11;
+      color: #f1f5f9;
+    }
+    .glass-panel {
+      background: rgba(13, 20, 34, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    @keyframes spinRing {
+      to { transform: rotate(360deg); }
+    }
+    .spinner-ring {
+      animation: spinRing 0.85s linear infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#060a11] text-slate-100 p-4 sm:p-6">
+
+  <!-- Google Sync Loading Screen -->
+  <div id="adminLoadingOverlay" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#060a11]/80 backdrop-blur-md p-4">
+    <div class="rounded-3xl glass-panel px-7 py-6 flex flex-col items-center gap-3 text-center max-w-xs w-full shadow-2xl">
+      <span class="h-10 w-10 rounded-full border-2 border-sky-400/25 border-t-sky-400 spinner-ring"></span>
+      <div id="adminLoadingTitle" class="text-sm font-extrabold text-white">در حال دریافت اطلاعات از سرور...</div>
+      <div id="adminLoadingSub" class="text-[11px] text-slate-400">لطفاً چند لحظه صبر کنید</div>
+    </div>
+  </div>
+
+  <!-- Password Gate -->
+  <div id="loginGate" class="mx-auto mt-14 max-w-md rounded-3xl glass-panel p-6 sm:p-8 space-y-5">
+    <div class="space-y-1">
+      <div class="text-xs font-extrabold text-sky-400">بخش مدیریت از سمت سرور</div>
+      <h1 class="text-xl font-black text-white">ورود به پنل مدیریت بگمو</h1>
+      <p class="text-xs text-slate-400">رمز عبور مدیریت را وارد کنید تا سفارش‌ها و مشاوره‌ها به‌صورت جداگانه نمایش داده شوند.</p>
+    </div>
+
+    <form id="loginForm" class="space-y-4">
+      <div>
+        <label for="adminPassInput" class="block text-xs font-bold text-slate-200 mb-1.5">رمز عبور</label>
+        <input id="adminPassInput" type="password" dir="ltr" placeholder="••••••••••"
+          class="w-full rounded-xl border border-slate-700 bg-[#131d30] px-4 py-3 text-left text-sm font-bold text-white outline-none focus:border-sky-400" />
+      </div>
+      <div id="loginError" class="hidden text-xs font-bold text-rose-400">رمز عبور اشتباه است.</div>
+      <button type="submit"
+        class="w-full rounded-xl bg-sky-500 py-3 text-xs font-extrabold text-slate-950 transition hover:bg-sky-400 cursor-pointer">
+        ورود به پنل
+      </button>
+    </form>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div id="adminDashboard" class="hidden mx-auto max-w-6xl space-y-6">
+    <header class="flex flex-wrap items-center justify-between gap-3 rounded-3xl glass-panel p-5">
+      <div>
+        <h1 class="text-lg font-black text-white sm:text-xl">مدیریت سفارش‌ها و مشاوره‌ها — بگمو</h1>
+        <p id="syncStatusText" class="text-xs text-slate-400 mt-0.5">آماده دریافت اطلاعات از سرور</p>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button type="button" id="refreshBtn"
+          class="rounded-xl border border-sky-400/40 bg-sky-500/15 px-4 py-2 text-xs font-extrabold text-sky-300 hover:bg-sky-500/25 cursor-pointer">
+          بروزرسانی از سرور
+        </button>
+        <button type="button" id="logoutBtn"
+          class="rounded-xl border border-slate-700 bg-[#131d30] px-4 py-2 text-xs font-bold text-slate-300 hover:border-rose-400 hover:text-rose-300 cursor-pointer">
+          خروج
+        </button>
+      </div>
+    </header>
+
+    <!-- Separate Tabs: Orders vs Consultations -->
+    <div class="flex flex-wrap gap-2.5">
+      <button type="button" id="tabOrdersBtn"
+        class="rounded-2xl bg-sky-500 px-5 py-2.5 text-xs font-extrabold text-slate-950 cursor-pointer">
+        سفارش‌دهندگان سایت (<span id="ordersCount">۰</span>)
+      </button>
+      <button type="button" id="tabConsultBtn"
+        class="rounded-2xl border border-slate-700 bg-[#131d30] px-5 py-2.5 text-xs font-extrabold text-slate-200 hover:border-emerald-400 cursor-pointer">
+        متقاضیان مشاوره (<span id="consultCount">۰</span>)
+      </button>
+    </div>
+
+    <!-- Orders Panel -->
+    <section id="panelOrders" class="rounded-3xl glass-panel p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h2 class="text-base font-extrabold text-sky-300">لیست جداگانه سفارش‌دهندگان سایت</h2>
+        <span class="text-[11px] text-slate-400">شیت Orders</span>
+      </div>
+      <div id="ordersContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- Consultations Panel -->
+    <section id="panelConsultations" class="hidden rounded-3xl glass-panel p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h2 class="text-base font-extrabold text-emerald-300">لیست جداگانه کسانی که نیاز به مشاوره دارند</h2>
+        <span class="text-[11px] text-slate-400">شیت Consultations</span>
+      </div>
+      <div id="consultContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwspGm4hSpc6jLLvoD7lSxeNbNWBsqJe7BoaaKiL-etqkkRJaQ35D-Xsk530uuB7OjR/exec';
+
+      const adminLoadingOverlayEl = document.getElementById('adminLoadingOverlay');
+      const adminLoadingTitleEl = document.getElementById('adminLoadingTitle');
+      const adminLoadingSubEl = document.getElementById('adminLoadingSub');
+
+      const loginGateEl = document.getElementById('loginGate');
+      const loginFormEl = document.getElementById('loginForm');
+      const adminPassInputEl = document.getElementById('adminPassInput');
+      const loginErrorEl = document.getElementById('loginError');
+      const adminDashboardEl = document.getElementById('adminDashboard');
+      const syncStatusTextEl = document.getElementById('syncStatusText');
+
+      const tabOrdersBtnEl = document.getElementById('tabOrdersBtn');
+      const tabConsultBtnEl = document.getElementById('tabConsultBtn');
+      const panelOrdersEl = document.getElementById('panelOrders');
+      const panelConsultationsEl = document.getElementById('panelConsultations');
+
+      const ordersCountEl = document.getElementById('ordersCount');
+      const consultCountEl = document.getElementById('consultCount');
+      const ordersContainerEl = document.getElementById('ordersContainer');
+      const consultContainerEl = document.getElementById('consultContainer');
+
+      let activePassword = '';
+      let currentOrders = [];
+      let currentConsultations = [];
+
+      function setAdminLoading(show, title = 'در حال دریافت اطلاعات از سرور...', sub = 'لطفاً چند لحظه صبر کنید') {
+        if (!adminLoadingOverlayEl) return;
+        adminLoadingTitleEl.textContent = title;
+        adminLoadingSubEl.textContent = sub;
+        adminLoadingOverlayEl.classList.toggle('hidden', !show);
+      }
+
+      function toFa(n) {
+        return String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+      }
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function normalizeStatus(status) {
+        return status === 'in_progress' ? 'in_progress' : 'pending';
+      }
+
+      function renderStatusBadge(status) {
+        if (normalizeStatus(status) === 'in_progress') {
+          return `<span class="rounded-lg border border-amber-400/35 bg-amber-500/15 px-2.5 py-1 text-[11px] font-extrabold text-amber-300">درحال انجام</span>`;
+        }
+        return `<span class="rounded-lg border border-slate-600/70 bg-slate-700/40 px-2.5 py-1 text-[11px] font-extrabold text-slate-200">هنوز انجام نگرفته</span>`;
+      }
+
+      function renderActionButtons(targetType, id, status) {
+        const st = normalizeStatus(status);
+        const pendingActiveClass = st === 'pending'
+          ? 'bg-slate-200 text-slate-950 border-slate-200'
+          : 'bg-[#0b1220] text-slate-300 border-slate-700 hover:border-slate-400';
+        const progressActiveClass = st === 'in_progress'
+          ? 'bg-amber-400 text-slate-950 border-amber-400'
+          : 'bg-[#0b1220] text-amber-300 border-amber-400/35 hover:bg-amber-500/15';
+
+        return `
+          <div class="flex flex-wrap items-center gap-2 border-t border-slate-800 pt-3">
+            <button type="button" data-action="status" data-target="${targetType}" data-id="${esc(id)}" data-status="pending"
+              class="rounded-xl border px-3 py-1.5 text-[11px] font-extrabold transition cursor-pointer ${pendingActiveClass}">
+              هنوز انجام نگرفته
+            </button>
+            <button type="button" data-action="status" data-target="${targetType}" data-id="${esc(id)}" data-status="in_progress"
+              class="rounded-xl border px-3 py-1.5 text-[11px] font-extrabold transition cursor-pointer ${progressActiveClass}">
+              درحال انجام
+            </button>
+            <button type="button" data-action="delete" data-target="${targetType}" data-id="${esc(id)}"
+              class="mr-auto rounded-xl border border-rose-500/40 bg-rose-500/10 px-3 py-1.5 text-[11px] font-extrabold text-rose-300 transition hover:bg-rose-500 hover:text-white cursor-pointer">
+              حذف
+            </button>
+          </div>
+        `;
+      }
+
+      function setActiveTab(tab) {
+        const isOrders = tab === 'orders';
+        panelOrdersEl.classList.toggle('hidden', !isOrders);
+        panelConsultationsEl.classList.toggle('hidden', isOrders);
+
+        tabOrdersBtnEl.className = isOrders
+          ? 'rounded-2xl bg-sky-500 px-5 py-2.5 text-xs font-extrabold text-slate-950 cursor-pointer'
+          : 'rounded-2xl border border-slate-700 bg-[#131d30] px-5 py-2.5 text-xs font-extrabold text-slate-200 hover:border-sky-400 cursor-pointer';
+
+        tabConsultBtnEl.className = !isOrders
+          ? 'rounded-2xl bg-emerald-500 px-5 py-2.5 text-xs font-extrabold text-slate-950 cursor-pointer'
+          : 'rounded-2xl border border-slate-700 bg-[#131d30] px-5 py-2.5 text-xs font-extrabold text-slate-200 hover:border-emerald-400 cursor-pointer';
+      }
+
+      function renderData(orders, consultations) {
+        const ordList = Array.isArray(orders) ? orders : [];
+        const conList = Array.isArray(consultations) ? consultations : [];
+
+        ordersCountEl.textContent = toFa(ordList.length);
+        consultCountEl.textContent = toFa(conList.length);
+
+        if (!ordList.length) {
+          ordersContainerEl.innerHTML = `<div class="rounded-2xl border border-dashed border-slate-800 p-6 text-center text-xs text-slate-400 col-span-full">سفارش سایتی ثبت نشده است.</div>`;
+        } else {
+          ordersContainerEl.innerHTML = ordList.map((o) => `
+            <article class="rounded-2xl border border-slate-800 bg-[#131d30]/90 p-4 space-y-2.5 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <strong class="text-sm font-black text-white">${esc(o.fullName)}</strong>
+                <div class="flex items-center gap-1.5">
+                  ${renderStatusBadge(o.status)}
+                  <span class="rounded-lg bg-emerald-500/15 px-2.5 py-1 font-extrabold text-emerald-300">${esc(o.priceText)}</span>
+                </div>
+              </div>
+              <div class="text-sky-400 font-bold">${esc(o.planTitle)}</div>
+              <div class="text-slate-200 leading-6">${esc(o.description)}</div>
+              <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-2 text-[11px] text-slate-400">
+                <span>شماره: <strong class="text-white">${esc(o.phone)}</strong></span>
+                <span>ایمیل: ${esc(o.email || '—')}</span>
+                <span>${esc(o.createdAt)}</span>
+              </div>
+              ${renderActionButtons('order', o.id, o.status)}
+            </article>
+          `).join('');
+        }
+
+        if (!conList.length) {
+          consultContainerEl.innerHTML = `<div class="rounded-2xl border border-dashed border-slate-800 p-6 text-center text-xs text-slate-400 col-span-full">درخواست مشاوره‌ای ثبت نشده است.</div>`;
+        } else {
+          consultContainerEl.innerHTML = conList.map((c) => `
+            <article class="rounded-2xl border border-slate-800 bg-[#131d30]/90 p-4 space-y-2 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-sm font-black text-white">${esc(c.fullName)}</div>
+                ${renderStatusBadge(c.status)}
+              </div>
+              <div class="text-emerald-400 font-extrabold">${esc(c.phone)}</div>
+              <div class="text-[11px] text-slate-400">${esc(c.createdAt)}</div>
+              ${renderActionButtons('consultation', c.id, c.status)}
+            </article>
+          `).join('');
+        }
+      }
+
+      async function mutateRecord(payload) {
+        if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('REPLACE_WITH_YOUR_WEB_APP_ID')) {
+          return { ok: false };
+        }
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            ...payload,
+            password: activePassword,
+          }),
+        });
+        return await res.json();
+      }
+
+      async function handleItemAction(btn) {
+        const actionType = btn.getAttribute('data-action');
+        const targetType = btn.getAttribute('data-target');
+        const id = btn.getAttribute('data-id');
+        if (!id || !targetType) return;
+
+        if (actionType === 'delete') {
+          setAdminLoading(true, 'در حال حذف از سرور...', 'حذف کامل آیتم از سرور ');
+          try {
+            const res = await mutateRecord({ action: 'deleteRecord', targetType, id });
+            setAdminLoading(false);
+            if (res && res.ok) {
+              if (targetType === 'order') {
+                currentOrders = currentOrders.filter((item) => String(item.id) !== String(id));
+              } else {
+                currentConsultations = currentConsultations.filter((item) => String(item.id) !== String(id));
+              }
+              renderData(currentOrders, currentConsultations);
+              syncStatusTextEl.textContent = 'آیتم با موفقیت حذف شد';
+            } else {
+              syncStatusTextEl.textContent = 'حذف در سرور انجام نشد';
+            }
+          } catch (err) {
+            setAdminLoading(false);
+            syncStatusTextEl.textContent = 'خطا در ارتباط با سرور هنگام حذف';
+          }
+          return;
+        }
+
+        if (actionType === 'status') {
+          const nextStatus = normalizeStatus(btn.getAttribute('data-status'));
+          setAdminLoading(true, 'در حال ذخیره وضعیت در سرور...', nextStatus === 'in_progress' ? 'تغییر وضعیت به درحال انجام' : 'تغییر وضعیت به هنوز انجام نگرفته');
+          try {
+            const res = await mutateRecord({ action: 'updateStatus', targetType, id, status: nextStatus });
+            setAdminLoading(false);
+            if (res && res.ok) {
+              if (targetType === 'order') {
+                currentOrders = currentOrders.map((item) =>
+                  String(item.id) === String(id) ? { ...item, status: nextStatus } : item
+                );
+              } else {
+                currentConsultations = currentConsultations.map((item) =>
+                  String(item.id) === String(id) ? { ...item, status: nextStatus } : item
+                );
+              }
+              renderData(currentOrders, currentConsultations);
+              syncStatusTextEl.textContent = 'وضعیت در سرور ذخیره شد';
+            } else {
+              syncStatusTextEl.textContent = 'ثبت وضعیت در سرور انجام نشد';
+            }
+          } catch (err) {
+            setAdminLoading(false);
+            syncStatusTextEl.textContent = 'خطا در ارتباط با سرور هنگام تغییر وضعیت';
+          }
+        }
+      }
+
+      async function fetchFromGoogle(password) {
+        if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('REPLACE_WITH_YOUR_WEB_APP_ID')) {
+          syncStatusTextEl.textContent = 'لینک گوگل اسکریپت هنوز تنظیم نشده است';
+          currentOrders = [];
+          currentConsultations = [];
+          renderData([], []);
+          return { ok: false, reason: 'no_url' };
+        }
+
+        syncStatusTextEl.textContent = 'در حال دریافت اطلاعات از سرور...';
+        setAdminLoading(true, 'در حال اتصال...', 'بررسی رمز و دریافت لیست‌ها');
+        try {
+          const url = `${APPS_SCRIPT_URL}?action=getAdminData&password=${encodeURIComponent(password)}`;
+          const res = await fetch(url, { cache: 'no-store' });
+          const data = await res.json();
+          setAdminLoading(false);
+
+          if (!data || !data.ok) {
+            return { ok: false, reason: (data && data.error) || 'auth_failed' };
+          }
+
+          currentOrders = Array.isArray(data.orders) ? data.orders : [];
+          currentConsultations = Array.isArray(data.consultations) ? data.consultations : [];
+          renderData(currentOrders, currentConsultations);
+          syncStatusTextEl.textContent = 'اطلاعات مستقیماً از سرور دریافت شد';
+          return { ok: true };
+        } catch (err) {
+          setAdminLoading(false);
+          syncStatusTextEl.textContent = 'خطا در دریافت اطلاعات از سرور';
+          return { ok: false, reason: 'network_error' };
+        }
+      }
+
+      loginFormEl.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const pass = adminPassInputEl.value;
+        if (!pass) {
+          loginErrorEl.textContent = 'لطفاً رمز عبور را وارد کنید.';
+          loginErrorEl.classList.remove('hidden');
+          return;
+        }
+        loginErrorEl.classList.add('hidden');
+
+        const result = await fetchFromGoogle(pass);
+        if (!result.ok) {
+          loginErrorEl.textContent = result.reason === 'invalid_password'
+            ? 'رمز عبور اشتباه است.'
+            : 'ارتباط با سرور تایید نشد.';
+          loginErrorEl.classList.remove('hidden');
+          return;
+        }
+
+        activePassword = pass;
+        loginGateEl.classList.add('hidden');
+        adminDashboardEl.classList.remove('hidden');
+      });
+
+      document.getElementById('refreshBtn').addEventListener('click', () => {
+        if (activePassword) fetchFromGoogle(activePassword);
+      });
+
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        activePassword = '';
+        currentOrders = [];
+        currentConsultations = [];
+        adminPassInputEl.value = '';
+        adminDashboardEl.classList.add('hidden');
+        loginGateEl.classList.remove('hidden');
+      });
+
+      ordersContainerEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (btn) handleItemAction(btn);
+      });
+
+      consultContainerEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (btn) handleItemAction(btn);
+      });
+
+      tabOrdersBtnEl.addEventListener('click', () => setActiveTab('orders'));
+      tabConsultBtnEl.addEventListener('click', () => setActiveTab('consult'));
+    })();
+  </script>
+</body>
+</html>
