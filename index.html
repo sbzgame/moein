@@ -1,0 +1,2295 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>معین باغجری | توسعه دهنده وب</title>
+  <link rel="icon" type="image/png" href="img/logo.png" />
+  <link rel="apple-touch-icon" href="img/logo.png" />
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+  <style>
+    :root {
+      --bg-main: #ffffff;
+      --bg-soft: #f8fafc;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --success: #059669;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 14px 32px rgba(29, 78, 216, 0.09);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.8;
+      font-size: 14px;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ================= ANIMATIONS ================= */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .anim-item {
+      opacity: 0;
+      animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.05s; }
+    .delay-2 { animation-delay: 0.12s; }
+    .delay-3 { animation-delay: 0.2s; }
+    .delay-4 { animation-delay: 0.28s; }
+
+    /* ================= HEADER ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 8px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .hamburger-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.22s ease;
+      flex-shrink: 0;
+    }
+
+    .hamburger-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .brand-logo-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand h1 {
+      font-size: 17.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .icon-btn.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .icon-btn.primary:hover {
+      background: var(--primary-dark);
+      color: #fff;
+    }
+
+    .cart-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+    }
+
+    /* ================= SIDE DRAWER ================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(3px);
+      z-index: 1500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 300px;
+      max-width: 85vw;
+      height: 100vh;
+      background: #fff;
+      z-index: 1600;
+      box-shadow: -10px 0 35px rgba(15, 23, 42, 0.12);
+      transform: translateX(105%);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px;
+      overflow-y: auto;
+    }
+
+    .side-drawer.open { transform: translateX(0); }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .drawer-nav {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-link {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: right;
+    }
+
+    .drawer-link:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: #dbeafe;
+      transform: translateX(-4px);
+    }
+
+    .drawer-socials {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      margin-top: 14px;
+    }
+
+    .social-btn-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .social-btn-card.insta:hover { border-color: #e1306c; color: #e1306c; background: #fff1f5; }
+    .social-btn-card.tg:hover { border-color: #0088cc; color: #0088cc; background: #f0f9ff; }
+
+    /* ================= VIEWS ================= */
+    .page-view {
+      display: none;
+      min-height: calc(100vh - 200px);
+    }
+    .page-view.active { display: block; }
+
+    .back-bar { padding: 20px 0 0; }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .back-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* ================= RICH HOME PAGE ================= */
+    .home-hero {
+      padding: 46px 0 34px;
+      background: linear-gradient(180deg, #f0f6ff 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-banner {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 30px;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #dbeafe;
+      color: var(--primary-dark);
+      padding: 5px 14px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero-banner h2 {
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .hero-banner h2 span { color: var(--primary); }
+
+    .hero-banner p {
+      color: var(--text-muted);
+      font-size: 14px;
+      max-width: 600px;
+    }
+
+    .hero-stats-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+    }
+
+    .hero-stats-box strong {
+      display: block;
+      font-size: 20px;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .hero-stats-box span {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* 3 GATEWAY CARDS */
+    .gateway-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .gateway-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .gateway-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      background: linear-gradient(135deg, #ffffff 60%, var(--primary-light) 100%);
+    }
+
+    .gateway-info h3 { font-size: 17px; font-weight: 800; margin-bottom: 4px; }
+    .gateway-info p { font-size: 12.5px; color: var(--text-muted); }
+
+    .gateway-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 15px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: 0.25s;
+    }
+
+    .gateway-card:hover .gateway-icon {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* WHY US / FEATURES SECTION ON HOME */
+    .features-section { padding: 48px 0 24px; }
+    .section-head-mini { text-align: center; margin-bottom: 30px; }
+    .section-head-mini h3 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+    .section-head-mini p { font-size: 13px; color: var(--text-muted); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .why-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      transition: 0.22s;
+    }
+
+    .why-card:hover {
+      background: #fff;
+      border-color: #bfdbfe;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .why-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: #dbeafe;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .why-card h4 { font-size: 14.5px; font-weight: 800; margin-bottom: 6px; }
+    .why-card p { font-size: 12.5px; color: var(--text-muted); }
+
+    /* CONSULTATION CARD */
+    .consult-compact { padding: 26px 0 55px; }
+    .consult-card {
+      background: #fff;
+      border: 1.5px solid #dbeafe;
+      border-radius: 18px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .consult-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .consult-header h3 {
+      font-size: 16.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .inline-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.2fr auto;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      outline: none;
+      transition: 0.2s;
+      background: var(--bg-soft);
+    }
+
+    .form-control:focus {
+      background: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-outline:hover { background: var(--primary-light); }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-success:hover { background: #047857; }
+
+    /* ================= CATEGORY FILTER BAR (COURSES) ================= */
+    .category-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .cat-btn {
+      padding: 8px 16px;
+      border-radius: 50px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .cat-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .cat-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.2);
+    }
+
+    /* ================= CATALOG & MEDIA CARDS ================= */
+    .page-title-box {
+      padding: 22px 0 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 26px;
+    }
+    .page-title-box h2 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+    .page-title-box p { font-size: 13.5px; color: var(--text-muted); }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 50px;
+    }
+
+    .media-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: 0.25s;
+    }
+    .media-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .media-thumb {
+      width: 100%;
+      height: 185px;
+      position: relative;
+      overflow: hidden;
+      background: var(--primary-light);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .media-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .media-card:hover .media-thumb img { transform: scale(1.05); }
+
+    .media-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .media-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .media-body h3 { font-size: 16px; font-weight: 800; margin-bottom: 8px; }
+    .media-body p { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; }
+
+    .media-footer {
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .price-text { font-size: 15px; font-weight: 800; color: var(--primary); }
+
+    /* ================= TARIFFS ================= */
+    .tariff-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+    .tariff-list { list-style: none; margin: 16px 0 22px; }
+    .tariff-list li { font-size: 13px; margin-bottom: 9px; display: flex; align-items: center; gap: 8px; }
+
+    /* ================= PROFILE & ORDERS DASHBOARD ================= */
+    .profile-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 24px;
+      margin-bottom: 50px;
+    }
+
+    .profile-sidebar {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      text-align: center;
+      align-self: start;
+    }
+
+    .profile-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .orders-panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .order-item-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+      background: var(--bg-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .status-pending {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+
+    .status-approved {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    /* ================= DEDICATED ONLINE COURSE PLAYER (ONLY TITLE + VIDEO) ================= */
+    .player-wrapper {
+      max-width: 920px;
+      margin: 0 auto 55px;
+    }
+
+    .video-stage {
+      background: #0f172a;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .native-video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      background: #000;
+    }
+
+    /* ================= RESUME & CONTACT ================= */
+    .resume-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .avatar-ring {
+      width: 185px;
+      height: 185px;
+      margin: 0 auto;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--primary), #60a5fa);
+    }
+    .avatar-ring img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: #fff; border: 4px solid #fff; }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+    .skill-item { background: #fff; border: 1px solid var(--border); border-radius: 11px; padding: 11px 14px; font-size: 12.5px; font-weight: 700; }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 50px; }
+    .contact-social-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: 0.25s;
+    }
+    .contact-social-card:hover { border-color: var(--primary); transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+    /* ================= AUTH PAGE ================= */
+    .auth-container {
+      max-width: 440px;
+      margin: 34px auto 60px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-soft);
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 22px;
+      border: 1px solid var(--border);
+    }
+
+    .auth-tab {
+      padding: 9px;
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .auth-tab.active { background: #fff; color: var(--primary); box-shadow: var(--shadow-sm); }
+
+    .form-stack { display: flex; flex-direction: column; gap: 14px; }
+    .form-stack label { font-size: 12.5px; font-weight: 700; margin-bottom: 4px; display: block; }
+    .en-input { direction: ltr; text-align: left; font-family: system-ui, sans-serif; }
+    .hint-text { font-size: 11px; color: var(--text-muted); margin-top: 3px; display: block; }
+
+    /* ================= CART MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 20px;
+      padding: 26px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .close-btn {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cart-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--border);
+      gap: 10px;
+    }
+
+    .remove-item {
+      color: var(--danger);
+      background: #fef2f2;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .card-pay-box {
+      background: var(--primary-light);
+      border: 1.5px dashed var(--primary);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin: 16px 0;
+    }
+
+    .card-num { font-size: 17px; font-weight: 800; color: var(--primary-dark); letter-spacing: 1px; direction: ltr; margin: 6px 0; }
+
+    .upload-zone {
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      background: var(--bg-soft);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .upload-zone:hover { border-color: var(--primary); background: var(--primary-light); }
+
+    .preview-img { max-width: 100%; max-height: 140px; border-radius: 8px; margin-top: 10px; display: none; }
+
+    /* ================= FOOTER WITH ENAMAD ================= */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-soft);
+      padding: 32px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-info h4 { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
+    .footer-info p { font-size: 12.5px; color: var(--text-muted); }
+
+    .enamad-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .enamad-box img {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      background: #0f172a;
+      color: #fff;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      transform: translateY(140%);
+      transition: 0.3s ease;
+      z-index: 3000;
+      border-right: 4px solid var(--primary);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.2);
+    }
+    .toast.show { transform: translateY(0); }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+      .hero-banner,
+      .profile-layout {
+        grid-template-columns: 1fr;
+      }
+      .gateway-grid,
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .resume-box { grid-template-columns: 1fr; text-align: center; }
+      .inline-form { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .brand-logo-wrap {
+        width: 38px;
+        height: 38px;
+      }
+      .brand h1 {
+        font-size: 15px;
+      }
+      .icon-btn {
+        padding: 9px 11px;
+      }
+      .icon-btn .btn-label {
+        display: none;
+      }
+      .gateway-grid,
+      .grid-3,
+      .why-grid,
+      .skills-grid,
+      .inline-form,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= SIDE DRAWER MENU ================= -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <aside class="side-drawer" id="sideDrawer">
+    <div>
+      <div class="drawer-header">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <img src="img/logo.png" alt="لوگو" style="width:36px; height:36px; object-fit:contain;" onerror="this.style.display='none'" />
+          <strong style="font-size:15px;">معین باغجری</strong>
+        </div>
+        <button class="close-btn" onclick="closeDrawer()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <ul class="drawer-nav">
+        <li>
+          <button class="drawer-link" onclick="drawerNavigate('home')">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            صفحه اصلی
+          </button>
+        </li>
+        <li>
+          <button class="drawer-link" onclick="drawerNavigate('profile')">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+            پروفایل و سفارش‌های من
+          </button>
+        </li>
+        <li>
+          <button class="drawer-link" onclick="drawerNavigate('resume')">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            رزومه من
+          </button>
+        </li>
+        <li>
+          <button class="drawer-link" onclick="drawerNavigate('portfolio')">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            نمونه کارها
+          </button>
+        </li>
+        <li>
+          <button class="drawer-link" onclick="drawerNavigate('shop')">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            فروشگاه فایل
+          </button>
+        </li>
+        <li>
+          <button class="drawer-link" onclick="drawerNavigate('courses')">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+            دوره‌های آموزشی
+          </button>
+        </li>
+        <li>
+          <button class="drawer-link" onclick="drawerNavigate('tariffs')">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            تعرفه ساخت سایت
+          </button>
+        </li>
+        <li>
+          <button class="drawer-link" onclick="drawerNavigate('contact')">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            ارتباط با ما
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <div class="drawer-socials">
+      <a href="https://instagram.com/moeinbaghjari_ir" target="_blank" class="social-btn-card insta">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        اینستاگرام
+      </a>
+      <a href="https://t.me/moeinbaghjari_ir" target="_blank" class="social-btn-card tg">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        تلگرام
+      </a>
+    </div>
+  </aside>
+
+  <!-- ================= HEADER ================= -->
+  <header>
+    <div class="container nav-wrapper">
+      <div class="header-right">
+        <button class="hamburger-btn" onclick="openDrawer()" title="منو">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+
+        <div class="brand" onclick="openPage('home')">
+          <div class="brand-logo-wrap">
+            <img src="img/logo.png" alt="معین باغجری" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%231d4ed8%22/><text x=%2250%22 y=%2265%22 font-size=%2244%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>MB</text></svg>'" />
+          </div>
+          <h1>معین باغجری</h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" onclick="handleCartClick()" title="سبد خرید">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="btn-label">سبد خرید</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+
+        <button class="icon-btn primary" onclick="handleHeaderUserClick()" title="حساب کاربری">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="btn-label" id="headerAuthText">ورود / ثبت‌نام</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= PAGE 1: RICH HOME ================= -->
+  <main id="page-home" class="page-view active">
+    <section class="home-hero">
+      <div class="container">
+        <div class="hero-banner anim-item delay-1">
+          <div>
+            <span class="hero-pill">طراحی وب اختصاصی • آکادمی برنامه‌نویسی • فروشگاه دیجیتال</span>
+            <h2>ساخت وب‌سایت‌های حرفه‌ای و آموزش تخصصی با <span>معین باغجری</span></h2>
+            <p>
+              از طراحی وب‌سایت‌های تجاری و فروشگاهی امن تا دانلود سورس‌کدهای آماده و شرکت در دوره‌های پروژه‌محور برنامه‌نویسی وب. مسیر رشد کسب‌وکار یا یادگیری خود را همین حالا انتخاب کنید.
+            </p>
+          </div>
+          <div class="hero-stats-box">
+            <div>
+              <strong>+۵۰</strong>
+              <span>پروژه موفق</span>
+            </div>
+            <div>
+              <strong>+۳۵۰</strong>
+              <span>دانشجوی فعال</span>
+            </div>
+            <div>
+              <strong>۱۰۰٪</strong>
+              <span>پشتیبانی و امنیت</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gateway-grid">
+          <div class="gateway-card anim-item delay-1" onclick="openPage('shop')">
+            <div class="gateway-info">
+              <h3>فروشگاه فایل</h3>
+              <p>قالب‌های آماده، اسکریپت و سورس‌کد</p>
+            </div>
+            <div class="gateway-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </div>
+          </div>
+
+          <div class="gateway-card anim-item delay-2" onclick="openPage('courses')">
+            <div class="gateway-info">
+              <h3>دوره‌های آموزشی</h3>
+              <p>آموزش پروژه‌محور طراحی وب و کدنویسی</p>
+            </div>
+            <div class="gateway-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+            </div>
+          </div>
+
+          <div class="gateway-card anim-item delay-3" onclick="openPage('tariffs')">
+            <div class="gateway-info">
+              <h3>تعرفه ساخت سایت</h3>
+              <p>مشاهده پکیج‌ها و ثبت سفارش طراحی</p>
+            </div>
+            <div class="gateway-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features-section">
+      <div class="container">
+        <div class="section-head-mini">
+          <h3>چرا خدمات و آموزش‌های معین باغجری؟</h3>
+          <p>استانداردهای فنی و پشتیبانی که تجربه همکاری و یادگیری را متمایز می‌کند</p>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="why-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h4>کدنویسی استاندارد و سریع</h4>
+            <p>پیاده‌سازی اصولی و سبک برای بالاترین سرعت بارگذاری در موبایل و دسکتاپ.</p>
+          </div>
+
+          <div class="why-card">
+            <div class="why-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h4>امنیت بالای فایل و دوره</h4>
+            <p>محافظت کامل از محتوای آموزشی و لینک‌های دانلود در برابر دسترسی غیرمجاز.</p>
+          </div>
+
+          <div class="why-card">
+            <div class="why-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <h4>آموزش کاملاً پروژه‌محور</h4>
+            <p>تماشای آنلاین دوره‌ها در پنل اختصاصی همراه با تمرین‌های واقعی بازار کار.</p>
+          </div>
+
+          <div class="why-card">
+            <div class="why-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h4>مشاوره و پشتیبانی مستقیم</h4>
+            <p>همراهی کامل از لحظه انتخاب تعرفه تا راه‌اندازی و توسعه کسب‌وکار آنلاین شما.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="consult-compact">
+      <div class="container">
+        <div class="consult-card">
+          <div class="consult-header">
+            <h3>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              درخواست تماس مشاوران
+            </h3>
+            <span style="font-size:12.5px; color:var(--text-muted);">اطلاعات خود را وارد کنید تا مشاوران با شما تماس بگیرند</span>
+          </div>
+
+          <form class="inline-form" onsubmit="submitConsult(event)">
+            <input type="text" class="form-control" placeholder="نام و نام خانوادگی" required />
+            <input type="tel" class="form-control" placeholder="شماره موبایل (مثلاً 0912...)" required />
+            <select class="form-control">
+              <option value="مشاوره طراحی سایت">موضوع: مشاوره طراحی سایت</option>
+              <option value="مشاوره دوره‌های آموزشی">موضوع: انتخاب دوره آموزشی</option>
+              <option value="سفارش پروژه اختصاصی">موضوع: سفارش پروژه اختصاصی</option>
+            </select>
+            <button type="submit" class="btn-primary">ثبت درخواست</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= PAGE 2: SHOP ================= -->
+  <main id="page-shop" class="page-view">
+    <div class="container">
+      <div class="back-bar">
+        <button class="back-btn" onclick="openPage('home')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          بازگشت به صفحه اصلی
+        </button>
+      </div>
+
+      <div class="page-title-box">
+        <h2>فروشگاه فایل و قالب‌های آماده</h2>
+        <p>پس از ثبت سفارش و تایید رسید در پروفایل خود، لینک دانلود مستقیم فایل برای شما فعال می‌شود.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="media-card">
+          <div>
+            <div class="media-thumb">
+              <span class="media-badge">قالب HTML / CSS</span>
+              <img src="img/file1.png" alt="قالب شرکتی" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 220%22><rect width=%22400%22 height=%22220%22 fill=%22%231e3a8a%22/><text x=%22200%22 y=%22115%22 font-size=%2222%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>Corporate Template</text></svg>'" />
+            </div>
+            <div class="media-body">
+              <div>
+                <h3>قالب شرکتی و رزومه مدرن</h3>
+                <p>کدنویسی تمیز، کاملاً واکنش‌گرا و آماده استفاده برای سایت‌های شخصی و شرکتی.</p>
+              </div>
+              <div class="media-footer">
+                <span class="price-text">۴۹۰,۰۰۰ تومان</span>
+                <button class="btn-primary" onclick="addToCart('قالب شرکتی و رزومه مدرن', 490000, 'file', 'corporate-template.zip')">افزودن به سبد</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="media-card">
+          <div>
+            <div class="media-thumb">
+              <span class="media-badge">اسکریپت PHP</span>
+              <img src="img/file2.png" alt="سورس فروشگاه" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 220%22><rect width=%22400%22 height=%22220%22 fill=%22%230f172a%22/><text x=%22200%22 y=%22115%22 font-size=%2222%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>PHP Store Source</text></svg>'" />
+            </div>
+            <div class="media-body">
+              <div>
+                <h3>سورس کامل فروشگاه فایل و دوره</h3>
+                <p>شامل پنل مدیریت، سیستم ثبت سفارش کارت به کارت و لینک دانلود اختصاصی.</p>
+              </div>
+              <div class="media-footer">
+                <span class="price-text">۱,۴۵۰,۰۰۰ تومان</span>
+                <button class="btn-primary" onclick="addToCart('سورس کامل فروشگاه فایل و دوره', 1450000, 'file', 'php-store-script.zip')">افزودن به سبد</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="media-card">
+          <div>
+            <div class="media-thumb">
+              <span class="media-badge">کیت UI</span>
+              <img src="img/file3.png" alt="کیت UI" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 220%22><rect width=%22400%22 height=%22220%22 fill=%22%231d4ed8%22/><text x=%22200%22 y=%22115%22 font-size=%2222%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>50+ UI Components</text></svg>'" />
+            </div>
+            <div class="media-body">
+              <div>
+                <h3>پکیج ۵۰ کامپوننت آماده رابط کاربری</h3>
+                <p>مجموعه فرم‌ها، کارت‌های محصول، جداول تعرفه و مودال‌های حرفه‌ای با CSS خالص.</p>
+              </div>
+              <div class="media-footer">
+                <span class="price-text">۳۵۰,۰۰۰ تومان</span>
+                <button class="btn-primary" onclick="addToCart('پکیج ۵۰ کامپوننت آماده رابط کاربری', 350000, 'file', 'ui-kit-pack.zip')">افزودن به سبد</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= PAGE 3: COURSES ================= -->
+  <main id="page-courses" class="page-view">
+    <div class="container">
+      <div class="back-bar">
+        <button class="back-btn" onclick="openPage('home')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          بازگشت به صفحه اصلی
+        </button>
+      </div>
+
+      <div class="page-title-box">
+        <h2>دوره‌های آموزشی معین باغجری</h2>
+        <p>پس از ثبت سفارش و تایید رسید، دسترسی به صفحه اختصاصی تماشای آنلاین دوره در پروفایل شما باز می‌شود.</p>
+      </div>
+
+      <div class="category-bar" id="courseCategoryBar">
+        <button class="cat-btn active" onclick="filterCourses('all', this)">همه</button>
+        <button class="cat-btn" onclick="filterCourses('web-design', this)">طراحی سایت</button>
+        <button class="cat-btn" onclick="filterCourses('backend', this)">طراحی بک‌اند</button>
+        <button class="cat-btn" onclick="filterCourses('tutorials', this)">آموزش‌ها</button>
+        <button class="cat-btn" onclick="filterCourses('other', this)">سایر</button>
+      </div>
+
+      <div class="grid-3" id="coursesGrid">
+        <div class="media-card course-item" data-cat="web-design">
+          <div>
+            <div class="media-thumb">
+              <span class="media-badge">طراحی سایت • ۱۲ ساعت</span>
+              <img src="img/course1.png" alt="دوره HTML CSS JS" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 220%22><rect width=%22400%22 height=%22220%22 fill=%22%231d4ed8%22/><text x=%22200%22 y=%22115%22 font-size=%2221%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>HTML • CSS • JS</text></svg>'" />
+            </div>
+            <div class="media-body">
+              <div>
+                <h3>دوره جامع طراحی سایت با HTML, CSS و JS</h3>
+                <p>یادگیری اصولی طراحی صفحات مدرن، Flexbox، Grid و ساخت پروژه‌های واکنش‌گرا.</p>
+              </div>
+              <div class="media-footer">
+                <span class="price-text">۱,۲۰۰,۰۰۰ تومان</span>
+                <button class="btn-primary" onclick="addToCart('دوره جامع طراحی سایت با HTML, CSS و JS', 1200000, 'course', 'course-frontend')">افزودن به سبد</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="media-card course-item" data-cat="backend">
+          <div>
+            <div class="media-thumb">
+              <span class="media-badge">طراحی بک‌اند • ۱۸ ساعت</span>
+              <img src="img/course2.png" alt="دوره PHP" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 220%22><rect width=%22400%22 height=%22220%22 fill=%22%231e3a8a%22/><text x=%22200%22 y=%22115%22 font-size=%2221%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>PHP Backend Store</text></svg>'" />
+            </div>
+            <div class="media-body">
+              <div>
+                <h3>دوره جامع طراحی بک‌اند و فروشگاه با PHP</h3>
+                <p>پیاده‌سازی صفر تا صد سمت سرور، پنل مدیریت، امنیت فایل‌ها و سیستم پرداخت.</p>
+              </div>
+              <div class="media-footer">
+                <span class="price-text">۲,۴۰۰,۰۰۰ تومان</span>
+                <button class="btn-primary" onclick="addToCart('دوره جامع طراحی بک‌اند و فروشگاه با PHP', 2400000, 'course', 'course-php')">افزودن به سبد</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="media-card course-item" data-cat="tutorials">
+          <div>
+            <div class="media-thumb">
+              <span class="media-badge">آموزش‌ها • ۶ ساعت</span>
+              <img src="img/course3.png" alt="آموزش سئو و سرعت" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 220%22><rect width=%22400%22 height=%22220%22 fill=%22%230284c7%22/><text x=%22200%22 y=%22115%22 font-size=%2221%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>SEO & Optimization</text></svg>'" />
+            </div>
+            <div class="media-body">
+              <div>
+                <h3>آموزش بهینه‌سازی سرعت، امنیت و هاستینگ</h3>
+                <p>نحوه راه‌اندازی سایت روی هاست واقعی، تنظیم SSL و افزایش سرعت بارگذاری.</p>
+              </div>
+              <div class="media-footer">
+                <span class="price-text">۶۵۰,۰۰۰ تومان</span>
+                <button class="btn-primary" onclick="addToCart('آموزش بهینه‌سازی سرعت، امنیت و هاستینگ', 650000, 'course', 'course-seo')">افزودن به سبد</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="media-card course-item" data-cat="other">
+          <div>
+            <div class="media-thumb">
+              <span class="media-badge">سایر • ۸ ساعت</span>
+              <img src="img/course4.png" alt="کارگاه پروژه گرفتن" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 220%22><rect width=%22400%22 height=%22220%22 fill=%22%230f172a%22/><text x=%22200%22 y=%22115%22 font-size=%2221%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>Web Freelancing</text></svg>'" />
+            </div>
+            <div class="media-body">
+              <div>
+                <h3>کارگاه پروژه گرفتن و درآمدزایی از وب</h3>
+                <p>روش‌های جذب کارفرما، قیمت‌گذاری استاندارد و تحویل حرفه‌ای پروژه‌های سایت.</p>
+              </div>
+              <div class="media-footer">
+                <span class="price-text">۷۹۰,۰۰۰ تومان</span>
+                <button class="btn-primary" onclick="addToCart('کارگاه پروژه گرفتن و درآمدزایی از وب', 790000, 'course', 'course-freelance')">افزودن به سبد</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= PAGE 4: TARIFFS ================= -->
+  <main id="page-tariffs" class="page-view">
+    <div class="container">
+      <div class="back-bar">
+        <button class="back-btn" onclick="openPage('home')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          بازگشت به صفحه اصلی
+        </button>
+      </div>
+
+      <div class="page-title-box">
+        <h2>تعرفه‌های ساخت وب‌سایت</h2>
+        <p>پکیج مورد نظر را انتخاب کنید و اطلاعات خود را وارد نمایید تا مشاوران با شما تماس بگیرند.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="tariff-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <span style="background:var(--primary-light); color:var(--primary); padding:4px 10px; border-radius:7px; font-size:12px; font-weight:700;">پکیج پایه</span>
+              <span class="price-text">۶,۵۰۰,۰۰۰ تومان</span>
+            </div>
+            <h3>سایت شرکتی و معرفی خدمات</h3>
+            <ul class="tariff-list">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> طراحی کاملاً واکنش‌گرا</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> فرم تماس و شبکه‌های اجتماعی</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> ۳ ماه پشتیبانی رایگان</li>
+            </ul>
+          </div>
+          <button class="btn-outline" style="width: 100%;" onclick="chooseTariff('سایت شرکتی و معرفی خدمات')">انتخاب این پلن</button>
+        </div>
+
+        <div class="tariff-card" style="border-color: var(--primary);">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <span style="background:var(--primary); color:#fff; padding:4px 10px; border-radius:7px; font-size:12px; font-weight:700;">پیشنهاد ویژه</span>
+              <span class="price-text">۱۲,۸۰۰,۰۰۰ تومان</span>
+            </div>
+            <h3>سایت فروشگاهی و آموزشی حرفه‌ای</h3>
+            <ul class="tariff-list">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> پنل مدیریت محصولات و سفارشات</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> درگاه پرداخت و کارت به کارت</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> ۶ ماه پشتیبانی و آموزش کامل</li>
+            </ul>
+          </div>
+          <button class="btn-primary" style="width: 100%;" onclick="chooseTariff('سایت فروشگاهی و آموزشی حرفه‌ای')">انتخاب این پلن</button>
+        </div>
+
+        <div class="tariff-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <span style="background:var(--primary-light); color:var(--primary); padding:4px 10px; border-radius:7px; font-size:12px; font-weight:700;">اختصاصی</span>
+              <span class="price-text">توافقی</span>
+            </div>
+            <h3>پلتفرم و سیستم اختصاصی</h3>
+            <ul class="tariff-list">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> برنامه‌نویسی صفر تا صد اختصاصی</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> امنیت بالا و سرعت بهینه</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> ۱ سال پشتیبانی VIP</li>
+            </ul>
+          </div>
+          <button class="btn-outline" style="width: 100%;" onclick="chooseTariff('پلتفرم و سیستم اختصاصی')">انتخاب این پلن</button>
+        </div>
+      </div>
+
+      <div class="consult-card" id="tariffFormBox" style="margin-bottom: 50px;">
+        <div class="consult-header">
+          <h3>ثبت اطلاعات جهت تماس مشاوران برای ساخت سایت</h3>
+        </div>
+        <form class="inline-form" onsubmit="submitConsult(event)">
+          <input type="text" class="form-control" placeholder="نام و نام خانوادگی" required />
+          <input type="tel" class="form-control" placeholder="شماره تماس" required />
+          <input type="text" id="tPlan" class="form-control" placeholder="پکیج انتخابی (مثلاً: سایت فروشگاهی)" required />
+          <button type="submit" class="btn-primary">ثبت و تماس مشاور</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= PAGE 5: USER PROFILE & ORDERS ================= -->
+  <main id="page-profile" class="page-view">
+    <div class="container">
+      <div class="back-bar">
+        <button class="back-btn" onclick="openPage('home')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          بازگشت به صفحه اصلی
+        </button>
+      </div>
+
+      <div class="page-title-box">
+        <h2>پروفایل کاربری و وضعیت سفارش‌ها</h2>
+        <p>پیگیری وضعیت تایید رسید واریزی، دانلود فایل‌های خریداری‌شده و ورود به صفحه تماشای آنلاین دوره‌ها</p>
+      </div>
+
+      <div class="profile-layout">
+        <div class="profile-sidebar">
+          <div class="profile-avatar" id="profAvatarLetter">M</div>
+          <h3 id="profFullName" style="font-size:17px; font-weight:800;"></h3>
+          <div id="profUsername" style="font-size:13px; color:var(--primary); direction:ltr; margin-bottom:16px;"></div>
+          <button class="btn-outline" style="width:100%; border-color:var(--danger); color:var(--danger);" onclick="handleLogout()">خروج از حساب کاربری</button>
+        </div>
+
+        <div class="orders-panel">
+          <h3 style="font-size:16.5px; font-weight:800; margin-bottom:16px;">لیست دوره‌ها و فایل‌های خریداری‌شده</h3>
+          <div id="userOrdersContainer"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= PAGE 6: DEDICATED COURSE PLAYER (ONLY COURSE NAME + VIDEO) ================= -->
+  <main id="page-course-player" class="page-view">
+    <div class="container">
+      <div class="back-bar">
+        <button class="back-btn" onclick="stopPlayerAndGoProfile()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          بازگشت به پروفایل کاربری
+        </button>
+      </div>
+
+      <div class="page-title-box">
+        <h2 id="playerCourseTitle">نام دوره آموزشی</h2>
+      </div>
+
+      <div class="player-wrapper">
+        <div class="video-stage">
+          <video
+            id="courseNativeVideo"
+            class="native-video"
+            controls
+            playsinline
+            controlsList="nodownload"
+            oncontextmenu="return false;"
+          >
+            <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4" />
+            مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
+          </video>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= PAGE 7: RESUME ================= -->
+  <main id="page-resume" class="page-view">
+    <div class="container">
+      <div class="back-bar">
+        <button class="back-btn" onclick="openPage('home')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          بازگشت به صفحه اصلی
+        </button>
+      </div>
+      <div class="page-title-box">
+        <h2>رزومه و سوابق حرفه‌ای</h2>
+        <p>معرفی مهارت‌ها و تجربیات تخصصی معین باغجری در زمینه توسعه وب</p>
+      </div>
+      <div class="resume-box">
+        <div class="avatar-ring">
+          <img src="img/moein.png" alt="معین باغجری" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect width=%22200%22 height=%22200%22 fill=%22%23eff6ff%22/><circle cx=%22100%22 cy=%2276%22 r=%2236%22 fill=%22%231d4ed8%22/><path d=%22M40 175 C40 135, 160 135, 160 175%22 fill=%22%231d4ed8%22/></svg>'" />
+        </div>
+        <div>
+          <h3 style="font-size:21px; font-weight:800; margin-bottom:8px;">معین باغجری | طراح فول‌استک وب و مدرس</h3>
+          <p style="color:var(--text-muted); font-size:14px;">
+            طراح و برنامه‌نویس وب‌سایت‌های تجاری، فروشگاهی و پلتفرم‌های آموزشی با تمرکز بر رابط کاربری مدرن، سرعت بالا و امنیت کامل سمت سرور. دارای سابقه اجرای بیش از ۵۰ پروژه موفق و آموزش برنامه‌نویسی وب به صدها هنرجو.
+          </p>
+          <div class="skills-grid">
+            <div class="skill-item">HTML5 / CSS3 / JS</div>
+            <div class="skill-item">توسعه بک‌اند PHP</div>
+            <div class="skill-item">طراحی UI/UX واکنش‌گرا</div>
+            <div class="skill-item">سیستم‌های فروش فایل</div>
+            <div class="skill-item">امنیت و بهینه‌سازی</div>
+            <div class="skill-item">سئو و سرعت سایت</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= PAGE 8: PORTFOLIO ================= -->
+  <main id="page-portfolio" class="page-view">
+    <div class="container">
+      <div class="back-bar">
+        <button class="back-btn" onclick="openPage('home')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          بازگشت به صفحه اصلی
+        </button>
+      </div>
+      <div class="page-title-box">
+        <h2>نمونه کارهای اجرایی</h2>
+        <p>روی هر نمونه کار کلیک کنید تا نسخه آنلاین وب‌سایت در تب جدید باز شود.</p>
+      </div>
+      <div class="grid-3">
+        <div class="media-card">
+          <div>
+            <div class="media-thumb">
+              <span class="media-badge">پلتفرم آموزشی</span>
+              <img src="img/work1.png" alt="نمونه کار ۱" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 220%22><rect width=%22400%22 height=%22220%22 fill=%22%231e3a8a%22/><text x=%22200%22 y=%22115%22 font-size=%2220%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>rezakeramati.ir</text></svg>'" />
+            </div>
+            <div class="media-body">
+              <div>
+                <h3>پلتفرم آموزشی و فروش فایل</h3>
+                <p>طراحی اختصاصی سفید و آبی، پنل مدیریت پیشرفته، پخش آنلاین دوره و سیستم پرداخت.</p>
+              </div>
+              <div class="media-footer">
+                <a href="https://rezakeramati.ir" target="_blank" class="btn-primary" style="width:100%;">
+                  مشاهده آنلاین سایت
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="media-card">
+          <div>
+            <div class="media-thumb">
+              <span class="media-badge">سیستم انبارداری</span>
+              <img src="img/work2.png" alt="نمونه کار ۲" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 220%22><rect width=%22400%22 height=%22220%22 fill=%22%230f172a%22/><text x=%22200%22 y=%22115%22 font-size=%2220%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>Begmoo Warehouse</text></svg>'" />
+            </div>
+            <div class="media-body">
+              <div>
+                <h3>وب‌اپلیکیشن مدیریت انبار و فروش</h3>
+                <p>رابط کاربری مدرن با گزارش‌گیری لحظه‌ای موجودی، ثبت فاکتور و کنترل دسترسی.</p>
+              </div>
+              <div class="media-footer">
+                <a href="https://begmoo.ir" target="_blank" class="btn-primary" style="width:100%;">
+                  مشاهده آنلاین سایت
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="media-card">
+          <div>
+            <div class="media-thumb">
+              <span class="media-badge">سایت شرکتی و شخصی</span>
+              <img src="img/work3.png" alt="نمونه کار ۳" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 220%22><rect width=%22400%22 height=%22220%22 fill=%22%231d4ed8%22/><text x=%22200%22 y=%22115%22 font-size=%2220%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>moeinbaghjari.ir</text></svg>'" />
+            </div>
+            <div class="media-body">
+              <div>
+                <h3>پورتفولیو و فروشگاه دیجیتال</h3>
+                <p>طراحی سریع، واکنش‌گرا و مجهز به سبد خرید، پنل کاربری و پرداخت کارت به کارت.</p>
+              </div>
+              <div class="media-footer">
+                <a href="https://moeinbaghjari.ir" target="_blank" class="btn-primary" style="width:100%;">
+                  مشاهده آنلاین سایت
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= PAGE 9: CONTACT ================= -->
+  <main id="page-contact" class="page-view">
+    <div class="container">
+      <div class="back-bar">
+        <button class="back-btn" onclick="openPage('home')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          بازگشت به صفحه اصلی
+        </button>
+      </div>
+      <div class="page-title-box">
+        <h2>ارتباط با ما</h2>
+        <p>از طریق شبکه‌های اجتماعی رسمی یا فرم تماس زیر می‌توانید با معین باغجری در ارتباط باشید.</p>
+      </div>
+      <div class="contact-grid">
+        <a href="https://instagram.com/moeinbaghjari_ir" target="_blank" class="contact-social-card">
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div style="width:50px; height:50px; border-radius:14px; background:#fff1f5; color:#e1306c; display:flex; align-items:center; justify-content:center;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </div>
+            <div>
+              <h3 style="font-size:16px; font-weight:800;">پیج رسمی اینستاگرام</h3>
+              <span style="font-size:13px; color:var(--text-muted); direction:ltr; display:inline-block;">@moeinbaghjari_ir</span>
+            </div>
+          </div>
+          <span style="color:#e1306c; font-weight:700;">ورود به پیج ←</span>
+        </a>
+
+        <a href="https://t.me/moeinbaghjari_ir" target="_blank" class="contact-social-card">
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div style="width:50px; height:50px; border-radius:14px; background:#f0f9ff; color:#0088cc; display:flex; align-items:center; justify-content:center;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            </div>
+            <div>
+              <h3 style="font-size:16px; font-weight:800;">کانال و ارتباط تلگرام</h3>
+              <span style="font-size:13px; color:var(--text-muted); direction:ltr; display:inline-block;">@moeinbaghjari_ir</span>
+            </div>
+          </div>
+          <span style="color:#0088cc; font-weight:700;">ارسال پیام ←</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= PAGE 10: AUTH ================= -->
+  <main id="page-auth" class="page-view">
+    <div class="container">
+      <div class="back-bar">
+        <button class="back-btn" onclick="openPage('home')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          بازگشت به صفحه اصلی
+        </button>
+      </div>
+      <div class="auth-container">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tabRegister" onclick="switchAuthTab('register')">ساخت حساب کاربری</button>
+          <button class="auth-tab" id="tabLogin" onclick="switchAuthTab('login')">ورود به حساب</button>
+        </div>
+
+        <form id="registerForm" class="form-stack" onsubmit="handleRegister(event)">
+          <div>
+            <label>نام و نام خانوادگی</label>
+            <input type="text" id="regFullName" class="form-control" placeholder="مثلاً: معین باغجری" required />
+          </div>
+          <div>
+            <label>نام کاربری (فقط انگلیسی)</label>
+            <input type="text" id="regUser" class="form-control en-input" placeholder="e.g. moein_baghjari" oninput="enforceEnglish(this)" required />
+            <span class="hint-text">فقط حروف انگلیسی، اعداد و زیرخط (_) مجاز است.</span>
+          </div>
+          <div>
+            <label>رمز عبور</label>
+            <input type="password" id="regPass" class="form-control en-input" placeholder="حداقل ۴ کاراکتر" minlength="4" required />
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%; margin-top: 6px;">ساخت حساب کاربری</button>
+        </form>
+
+        <form id="loginForm" class="form-stack" style="display: none;" onsubmit="handleLogin(event)">
+          <div>
+            <label>نام کاربری (انگلیسی)</label>
+            <input type="text" id="loginUser" class="form-control en-input" placeholder="username" oninput="enforceEnglish(this)" required />
+          </div>
+          <div>
+            <label>رمز عبور</label>
+            <input type="password" id="loginPass" class="form-control en-input" placeholder="password" required />
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%; margin-top: 6px;">ورود به حساب کاربری</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= CART MODAL ================= -->
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 style="font-size: 16px; font-weight: 800;">سبد خرید و پرداخت کارت به کارت</h3>
+        <button class="close-btn" onclick="closeCartModal()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div id="cartItemsList"></div>
+
+      <div id="cartCheckoutSection" style="display: none;">
+        <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 14px; margin-top: 14px;">
+          <span>مبلغ قابل پرداخت:</span>
+          <span id="cartTotalPrice" style="color: var(--primary);">۰ تومان</span>
+        </div>
+
+        <div class="card-pay-box">
+          <div style="font-size: 12px; color: var(--text-muted);">شماره کارت جهت واریز وجه:</div>
+          <div class="card-num" id="cardNumText">6037-9975-0000-0000</div>
+          <div style="font-size: 12px; font-weight: 700; margin-bottom: 8px;">به نام: معین باغجری</div>
+          <button type="button" class="btn-outline" style="padding: 5px 12px; font-size: 11.5px;" onclick="copyCard()">کپی شماره کارت</button>
+        </div>
+
+        <form onsubmit="submitOrder(event)" class="form-stack">
+          <div>
+            <label>شماره موبایل (جهت اطلاع‌رسانی تایید رسید)</label>
+            <input type="tel" id="orderPhone" class="form-control" placeholder="09120000000" required />
+          </div>
+
+          <div>
+            <label>آپلود تصویر فیش واریزی (فقط عکس، حداکثر ۱۲ مگابایت) *</label>
+            <div class="upload-zone" onclick="document.getElementById('slipInput').click()">
+              <div id="slipLabel" style="font-size: 12.5px; font-weight: 700; color: var(--primary);">انتخاب عکس فیش واریزی (JPG, PNG, WEBP)</div>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">حداکثر حجم مجاز: ۱۲ مگابایت</div>
+              <img id="slipPreview" class="preview-img" alt="پیش‌نمایش فیش" />
+            </div>
+            <input type="file" id="slipInput" accept="image/jpeg,image/png,image/webp" style="display: none;" onchange="validateAndPreviewSlip(event)" />
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%;">ثبت سفارش و ارسال به صف تایید رسید</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER WITH ENAMAD ================= -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-info">
+        <h4>معین باغجری | طراحی وب، فروشگاه فایل و آموزش</h4>
+        <p>تمامی حقوق این وب‌سایت محفوظ است • اینستاگرام و تلگرام: <strong style="direction:ltr; display:inline-block;">@moeinbaghjari_ir</strong></p>
+      </div>
+
+      <div class="enamad-box" title="نماد اعتماد الکترونیکی">
+        <img src="img/enamad.png" alt="نماد اعتماد الکترونیکی" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2216%22 fill=%22%23eff6ff%22 stroke=%22%231d4ed8%22 stroke-width=%223%22/><text x=%2250%22 y=%2246%22 font-size=%2216%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22%231d4ed8%22 text-anchor=%22middle%22>eNAMAD</text><text x=%2250%22 y=%2268%22 font-size=%2211%22 font-family=%22sans-serif%22 fill=%22%23475569%22 text-anchor=%22middle%22>نماد اعتماد</text></svg>'" />
+        <div style="font-size:11.5px; color:var(--text-muted); line-height:1.5;">
+          <strong style="color:var(--text-main); display:block;">نماد اعتماد الکترونیکی</strong>
+          پرداخت و خرید مطمئن
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem('mb_cart') || '[]');
+    let orders = JSON.parse(localStorage.getItem('mb_orders') || '[]');
+    let pendingItem = null;
+    let validSlipSelected = false;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3800);
+    }
+
+    function openDrawer() {
+      document.getElementById('sideDrawer').classList.add('open');
+      document.getElementById('drawerBackdrop').classList.add('open');
+    }
+
+    function closeDrawer() {
+      document.getElementById('sideDrawer').classList.remove('open');
+      document.getElementById('drawerBackdrop').classList.remove('open');
+    }
+
+    function drawerNavigate(pageName) {
+      closeDrawer();
+      if (pageName === 'profile' && !getLoggedInUser()) {
+        showToast('ابتدا وارد حساب کاربری خود شوید.');
+        openPage('auth');
+        return;
+      }
+      openPage(pageName);
+    }
+
+    function openPage(pageName) {
+      const vid = document.getElementById('courseNativeVideo');
+      if (vid && pageName !== 'course-player') {
+        vid.pause();
+      }
+      document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById('page-' + pageName);
+      if (target) target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (pageName === 'profile') renderProfile();
+    }
+
+    function filterCourses(category, btnEl) {
+      document.querySelectorAll('#courseCategoryBar .cat-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+
+      document.querySelectorAll('#coursesGrid .course-item').forEach(card => {
+        if (category === 'all' || card.getAttribute('data-cat') === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function chooseTariff(planTitle) {
+      document.getElementById('tPlan').value = planTitle;
+      document.getElementById('tariffFormBox').scrollIntoView({ behavior: 'smooth' });
+      showToast('پکیج «' + planTitle + '» انتخاب شد.');
+    }
+
+    function submitConsult(e) {
+      e.preventDefault();
+      showToast('درخواست شما ثبت شد و مشاوران ما به‌زودی تماس می‌گیرند.');
+      e.target.reset();
+    }
+
+    // ================= AUTH =================
+    function enforceEnglish(input) {
+      const cleaned = input.value.replace(/[^a-zA-Z0-9_]/g, '');
+      if (input.value !== cleaned) {
+        input.value = cleaned;
+        showToast('نام کاربری فقط باید با حروف انگلیسی و اعداد باشد.');
+      }
+    }
+
+    function getLoggedInUser() {
+      return JSON.parse(localStorage.getItem('mb_logged_in') || 'null');
+    }
+
+    function handleHeaderUserClick() {
+      if (getLoggedInUser()) {
+        openPage('profile');
+      } else {
+        openPage('auth');
+      }
+    }
+
+    function switchAuthTab(tab) {
+      document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
+      document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+      document.getElementById('registerForm').style.display = tab === 'register' ? 'flex' : 'none';
+      document.getElementById('loginForm').style.display = tab === 'login' ? 'flex' : 'none';
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const fullName = document.getElementById('regFullName').value.trim();
+      const username = document.getElementById('regUser').value.trim();
+      const password = document.getElementById('regPass').value;
+
+      if (!/^[a-zA-Z0-9_]{3,}$/.test(username)) {
+        showToast('نام کاربری باید حداقل ۳ کاراکتر انگلیسی باشد.');
+        return;
+      }
+
+      const userObj = { fullName, username, password };
+      localStorage.setItem('mb_registered_user', JSON.stringify(userObj));
+      showToast('حساب کاربری ساخته شد! اکنون وارد شوید.');
+      e.target.reset();
+      switchAuthTab('login');
+      document.getElementById('loginUser').value = username;
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById('loginUser').value.trim();
+      const password = document.getElementById('loginPass').value;
+      const saved = JSON.parse(localStorage.getItem('mb_registered_user') || 'null');
+
+      if (!saved) {
+        showToast('ابتدا یک حساب کاربری بسازید.');
+        switchAuthTab('register');
+        return;
+      }
+
+      if (saved.username === username && saved.password === password) {
+        localStorage.setItem('mb_logged_in', JSON.stringify(saved));
+        updateHeaderAuth();
+
+        if (pendingItem) {
+          cart.push(pendingItem);
+          saveCart();
+          showToast('خوش آمدید! محصول به سبد خرید اضافه شد.');
+          pendingItem = null;
+          openPage('home');
+          openCartModal();
+        } else {
+          showToast('خوش آمدید ' + saved.fullName + '!');
+          openPage('profile');
+        }
+      } else {
+        showToast('نام کاربری یا رمز عبور اشتباه است.');
+      }
+    }
+
+    function handleLogout() {
+      localStorage.removeItem('mb_logged_in');
+      updateHeaderAuth();
+      showToast('از حساب کاربری خارج شدید.');
+      openPage('home');
+    }
+
+    function updateHeaderAuth() {
+      const current = getLoggedInUser();
+      document.getElementById('headerAuthText').textContent = current ? 'پروفایل (' + current.username + ')' : 'ورود / ثبت‌نام';
+    }
+
+    // ================= CART & SLIP VALIDATION =================
+    function saveCart() {
+      localStorage.setItem('mb_cart', JSON.stringify(cart));
+      document.getElementById('cartCount').textContent = cart.length;
+    }
+
+    function handleCartClick() {
+      if (!getLoggedInUser()) {
+        showToast('برای مشاهده سبد خرید، ابتدا وارد حساب کاربری شوید.');
+        openPage('auth');
+        return;
+      }
+      openCartModal();
+    }
+
+    function addToCart(title, price, type, resourceId) {
+      if (!getLoggedInUser()) {
+        pendingItem = { title, price, type, resourceId };
+        showToast('برای خرید، ابتدا وارد حساب کاربری خود شوید.');
+        openPage('auth');
+        return;
+      }
+      cart.push({ title, price, type, resourceId });
+      saveCart();
+      showToast('«' + title + '» به سبد خرید اضافه شد.');
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      saveCart();
+      renderCart();
+    }
+
+    function openCartModal() {
+      renderCart();
+      document.getElementById('cartModal').classList.add('open');
+    }
+
+    function closeCartModal() {
+      document.getElementById('cartModal').classList.remove('open');
+    }
+
+    function renderCart() {
+      const listEl = document.getElementById('cartItemsList');
+      const checkoutEl = document.getElementById('cartCheckoutSection');
+
+      if (cart.length === 0) {
+        listEl.innerHTML = '<p style="text-align:center; color:#64748b; padding:24px 0;">سبد خرید شما خالی است.</p>';
+        checkoutEl.style.display = 'none';
+        return;
+      }
+
+      let total = 0;
+      listEl.innerHTML = cart.map((item, idx) => {
+        total += item.price;
+        return `
+          <div class="cart-item-row">
+            <div>
+              <div style="font-weight:700; font-size:13px;">${item.title}</div>
+              <div style="font-size:12px; color:#1d4ed8;">${item.price.toLocaleString('fa-IR')} تومان</div>
+            </div>
+            <button class="remove-item" onclick="removeFromCart(${idx})">حذف</button>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cartTotalPrice').textContent = total.toLocaleString('fa-IR') + ' تومان';
+      checkoutEl.style.display = 'block';
+    }
+
+    function copyCard() {
+      const num = document.getElementById('cardNumText').textContent.replace(/-/g, '');
+      navigator.clipboard.writeText(num);
+      showToast('شماره کارت کپی شد.');
+    }
+
+    function validateAndPreviewSlip(e) {
+      const file = e.target.files[0];
+      const preview = document.getElementById('slipPreview');
+      const label = document.getElementById('slipLabel');
+      validSlipSelected = false;
+      preview.style.display = 'none';
+
+      if (!file) return;
+
+      const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+      if (!allowedTypes.includes(file.type)) {
+        showToast('خطا: فقط فایل تصویری (JPG, PNG, WEBP) مجاز است.');
+        e.target.value = '';
+        label.textContent = 'انتخاب عکس فیش واریزی (JPG, PNG, WEBP)';
+        return;
+      }
+
+      const maxSize = 12 * 1024 * 1024;
+      if (file.size > maxSize) {
+        showToast('خطا: حجم عکس نباید بیشتر از ۱۲ مگابایت باشد.');
+        e.target.value = '';
+        label.textContent = 'انتخاب عکس فیش واریزی (JPG, PNG, WEBP)';
+        return;
+      }
+
+      validSlipSelected = true;
+      label.textContent = 'تصویر فیش انتخاب شد: ' + file.name;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        preview.src = ev.target.result;
+        preview.style.display = 'inline-block';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const user = getLoggedInUser();
+      if (!user) return;
+
+      if (!validSlipSelected) {
+        showToast('لطفاً تصویر معتبر فیش واریزی (حداکثر ۱۲ مگابایت) را انتخاب کنید.');
+        return;
+      }
+
+      const now = new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+      cart.forEach(item => {
+        orders.unshift({
+          id: Date.now() + Math.floor(Math.random() * 1000),
+          username: user.username,
+          title: item.title,
+          price: item.price,
+          type: item.type,
+          resourceId: item.resourceId,
+          status: 'pending',
+          time: now
+        });
+      });
+
+      localStorage.setItem('mb_orders', JSON.stringify(orders));
+      cart = [];
+      saveCart();
+      validSlipSelected = false;
+      e.target.reset();
+      document.getElementById('slipPreview').style.display = 'none';
+      document.getElementById('slipLabel').textContent = 'انتخاب عکس فیش واریزی (JPG, PNG, WEBP)';
+      closeCartModal();
+
+      showToast('فیش واریزی ثبت شد! تایید رسید بین ۱۰ تا ۳۰ دقیقه زمان می‌برد.');
+      openPage('profile');
+    }
+
+    // ================= PROFILE & NATIVE VIDEO COURSE PLAYER =================
+    function renderProfile() {
+      const user = getLoggedInUser();
+      if (!user) return;
+
+      document.getElementById('profAvatarLetter').textContent = user.username.charAt(0).toUpperCase();
+      document.getElementById('profFullName').textContent = user.fullName;
+      document.getElementById('profUsername').textContent = '@' + user.username;
+
+      const userOrders = orders.filter(o => o.username === user.username);
+      const container = document.getElementById('userOrdersContainer');
+
+      if (userOrders.length === 0) {
+        container.innerHTML = '<p style="color:var(--text-muted); font-size:13px;">هنوز دوره یا فایلی خریداری نکرده‌اید.</p>';
+        return;
+      }
+
+      container.innerHTML = userOrders.map(order => {
+        if (order.status === 'pending') {
+          return `
+            <div class="order-item-card">
+              <div>
+                <div style="font-weight:800; font-size:14.5px; margin-bottom:4px;">${order.title}</div>
+                <div style="font-size:12px; color:var(--text-muted);">زمان ثبت فیش: ${order.time} • مبلغ: ${order.price.toLocaleString('fa-IR')} تومان</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span class="status-pill status-pending">در صف تایید رسید (۱۰ تا ۳۰ دقیقه)</span>
+                <button class="btn-outline" style="padding:6px 11px; font-size:11.5px;" onclick="simulateApprove(${order.id})">شبیه‌سازی تایید رسید (تست)</button>
+              </div>
+            </div>
+          `;
+        } else {
+          const actionBtn = order.type === 'file'
+            ? `<button class="btn-success" onclick="downloadPurchasedFile('${order.title}', '${order.resourceId}')">دانلود مستقیم فایل</button>`
+            : `<button class="btn-primary" onclick="openCoursePlayer('${order.title}')">مشاهده آنلاین دوره</button>`;
+
+          return `
+            <div class="order-item-card" style="background:#fff; border-color:#bbf7d0;">
+              <div>
+                <div style="font-weight:800; font-size:14.5px; margin-bottom:4px;">${order.title}</div>
+                <span class="status-pill status-approved">رسید تایید شد</span>
+              </div>
+              <div>${actionBtn}</div>
+            </div>
+          `;
+        }
+      }).join('');
+    }
+
+    function simulateApprove(orderId) {
+      orders = orders.map(o => o.id === orderId ? { ...o, status: 'approved' } : o);
+      localStorage.setItem('mb_orders', JSON.stringify(orders));
+      showToast('رسید واریزی تایید شد! لینک دسترسی در پروفایل شما فعال گردید.');
+      renderProfile();
+    }
+
+    function downloadPurchasedFile(title, fileName) {
+      showToast('در حال آماده‌سازی لینک دانلود مستقیم «' + title + '» (' + fileName + ')...');
+    }
+
+    function openCoursePlayer(courseTitle) {
+      document.getElementById('playerCourseTitle').textContent = courseTitle;
+      openPage('course-player');
+    }
+
+    function stopPlayerAndGoProfile() {
+      const vid = document.getElementById('courseNativeVideo');
+      if (vid) vid.pause();
+      openPage('profile');
+    }
+
+    saveCart();
+    updateHeaderAuth();
+  </script>
+</body>
+</html>
